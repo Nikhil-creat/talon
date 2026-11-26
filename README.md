@@ -1,6 +1,6 @@
 # TALON — Autonomous Career Engine (front end + AI assistant)
 
-Static site plus one Cloudflare Pages Function (`functions/api/chat.js`).
+Static site in `public/` plus a Cloudflare Worker (`worker.js`) serving `/api/chat` and `/api/health`.
 
 ## Keys (free tiers: Groq, Gemini; Claude API is paid credit)
 Set any of these as Cloudflare secrets: GROQ_API_KEY, GEMINI_API_KEY, ANTHROPIC_API_KEY.
@@ -8,7 +8,7 @@ The function detects each provider and picks a current model from its live model
 Visitors can also tap Key in the chat to use their own key (kept in the tab only).
 
 ## Termux
-See the commands in the chat guide. Deploy: Cloudflare dashboard, Pages, Connect to Git, output directory `.`
+See the commands in the chat guide. Deploy: Cloudflare dashboard, Workers & Pages, Create, import Git repo. Build command empty, deploy command `npx wrangler deploy`. Turn OFF "Protect with Cloudflare Access" for a public site. Add secrets under Settings, Variables and Secrets.
 
 ## Scope
 Front end, console (fit scorer, grounded writer, hash-chained ledger), PWA and AI function. The agent backend (LangGraph, Temporal, Vault, browser workers) is a separate service, built in phases.
