@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TALON Console</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<style>:root{--d:#121110;--k:#1F1815;--s:#C5794B;--l:#EDE3DA}*{box-sizing:border-box}body{margin:0;background:var(--d);color:var(--l);font:15px/1.5 system-ui,sans-serif}a{color:var(--s)}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid #ede3da22}header b{letter-spacing:.12em}
+.tabs{display:flex;gap:6px;padding:12px 18px;flex-wrap:wrap}.tabs button{border:1px solid #ede3da44;background:none;color:var(--l);padding:8px 14px;cursor:pointer}.tabs button[aria-pressed=true]{background:var(--l);color:var(--d)}
+main{max-width:860px;margin:0 auto;padding:6px 18px 60px}section{display:none}section.on{display:block}textarea,input{width:100%;background:var(--k);color:var(--l);border:1px solid #ede3da33;padding:10px;font:inherit;margin:6px 0}textarea{min-height:110px}
+.b{background:var(--s);color:var(--d);border:0;padding:10px 18px;font-weight:600;cursor:pointer;margin:4px 6px 4px 0}.b.g{background:none;color:var(--l);border:1px solid #ede3da55}
+.big{font-size:44px;font-weight:600}.ok{color:#8fd19e}.no{color:#e58a7a}table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid #ede3da22;padding:6px;text-align:left;word-break:break-all}pre{white-space:pre-wrap;background:var(--k);padding:12px}small{opacity:.7}</style></head><body>
+<header><b>TALON CONSOLE</b><a href="/">Home</a></header>
+<div class="tabs" role="tablist"><button aria-pressed="true" data-t="fit">Fit scorer</button><button aria-pressed="false" data-t="tailor">Grounded writer</button><button aria-pressed="false" data-t="ledger">Ledger</button></div>
+<main>
+<section id="fit" class="on"><p><small>Compares a job post with your skills. Below 75% is skipped, as in the platform policy.</small></p>
+<textarea id="jd" placeholder="Paste the job description"></textarea><textarea id="me" placeholder="Paste your skills and project keywords"></textarea>
+<button class="b" id="sc">Score fit</button><div id="fo"></div></section>
+<section id="tailor"><p><small>AI writes only from facts you supply. Missing items are listed, not invented.</small></p>
+<textarea id="fa" placeholder="FACTS: your real projects, tools, results"></textarea><textarea id="jb" placeholder="Job description or screening question"></textarea>
+<button class="b" id="wr">Write</button><pre id="wo" hidden></pre></section>
+<section id="ledger"><p><small>Stored only in this browser. Each entry is hash-chained, so edits are detectable.</small></p>
+<input id="lc" placeholder="Company"><input id="lr" placeholder="Role"><input id="ls" type="number" min="0" max="100" placeholder="Fit score">
+<button class="b" id="la">Add entry</button><button class="b g" id="lv">Verify chain</button><button class="b g" id="le">Export JSON</button><button class="b g" id="lx">Erase all</button>
+<p id="lm"></p><table><thead><tr><th>Date</th><th>Company</th><th>Role</th><th>Fit</th><th>Hash</th></tr></thead><tbody id="lt"></tbody></table></section></main>
+<script>
+const $=i=>document.getElementById(i);document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.t))});
+const stop=new Set('the and for with you our are will that this have from your their who can all not but has more such work team role join years year experience ability strong skills including'.split(' '));
+const tok=t=>(t.toLowerCase().match(/[a-z][a-z0-9+#.]{2,}/g)||[]).filter(w=>!stop.has(w));
+$('sc').onclick=()=>{const f={};tok($('jd').value).forEach(w=>f[w]=(f[w]||0)+1);const top=Object.keys(f).sort((a,b)=>f[b]-f[a]).slice(0,40);if(!top.length){$('fo').textContent='Paste a job description first.';return}
+const me=new Set(tok($('me').value));const hit=top.filter(w=>me.has(w)),miss=top.filter(w=>!me.has(w));const sc=Math.round(100*hit.length/top.length);
+$('fo').innerHTML=`<div class="big ${sc>=75?'ok':'no'}">${sc}%</div><p>${sc>=75?'Above the 75% gate: worth applying.':'Below the 75% gate: skip or close the gaps first.'}</p><p><b>Missing:</b> ${miss.slice(0,12).join(', ')||'none'}</p>`};
+$('wr').onclick=async()=>{const o=$('wo');o.hidden=false;o.textContent='Writing…';try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json','x-user-key':sessionStorage.getItem('k')||''},body:JSON.stringify({mode:'tailor',messages:[{role:'user',content:'FACTS:\n'+$('fa').value+'\n\nJOB:\n'+$('jb').value+'\n\nWrite 4 resume bullets and a short cover letter paragraph.'}]})});const j=await r.json();if(!r.ok)throw 0;o.textContent=j.reply+'\n\n['+j.provider+' · '+j.model+']'}catch{o.textContent='AI is not available. Add a key in Cloudflare or tap Key in the home chat.'}};
+const K='talon_ledger';const get=()=>{try{return JSON.parse(localStorage.getItem(K)||'[]')}catch{return[]}},put=v=>{try{localStorage.setItem(K,JSON.stringify(v))}catch{}};
+const sha=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const body=e=>JSON.stringify([e.t,e.c,e.r,e.s,e.p]);
+function draw(){const v=get();$('lt').innerHTML='';v.forEach(e=>{const tr=document.createElement('tr');[new Date(e.t).toLocaleDateString(),e.c,e.r,e.s,e.h.slice(0,10)+'…'].forEach(x=>{const td=document.createElement('td');td.textContent=x;tr.append(td)});$('lt').append(tr)})}
+$('la').onclick=async()=>{const c=$('lc').value.trim(),r=$('lr').value.trim();if(!c||!r)return;const v=get();const e={t:Date.now(),c,r,s:+$('ls').value||0,p:v.length?v[v.length-1].h:'0'};e.h=await sha(body(e));v.push(e);put(v);['lc','lr','ls'].forEach(i=>$(i).value='');draw()};
+$('lv').onclick=async()=>{const v=get();let p='0';for(const e of v){if(e.p!==p||await sha(body(e))!==e.h){$('lm').textContent='Chain broken at '+e.c;$('lm').className='no';return}p=e.h}$('lm').textContent='Chain intact: '+v.length+' entries.';$('lm').className='ok'};
+$('le').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(get(),null,2)],{type:'application/json'}));a.download='talon-ledger.json';a.click()};
+$('lx').onclick=()=>{if(confirm('Erase every ledger entry on this device?')){put([]);draw();$('lm').textContent='Erased.'}};draw();
+</script></body></html>
