@@ -5,7 +5,7 @@ const SYS = {
 };
 const PREF = { groq: [/llama-3\.3-70b/, /llama-3\.1-70b/, /llama/], gemini: [/gemini-2\.5-flash$/, /flash(?!.*(lite|image|tts))/, /gemini/], claude: [/sonnet/, /haiku/, /claude/] };
 const detect = k => k.startsWith('gsk_') ? 'groq' : k.startsWith('AIza') ? 'gemini' : k.startsWith('sk-ant') ? 'claude' : null;
-const cache = {};
+const cache = {}, RL = new Map();
 async function model(p, key, env) {
   const c = cache[p]; if (c && Date.now() - c.t < 36e5) return c.m;
   let ids = [];
@@ -28,6 +28,9 @@ export async function onRequestPost({ request, env }) {
   const h = { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' };
   const out = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: h });
   try {
+    const ip = request.headers.get('cf-connecting-ip') || 'x', now = Date.now(), w = (RL.get(ip) || []).filter(t => now - t < 6e4);
+    if (w.length >= 20) return out({ error: 'slow down' }, 429);
+    w.push(now); RL.set(ip, w);
     const body = await request.json();
     let msgs = (Array.isArray(body.messages) ? body.messages : []).slice(-8).filter(m => (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string').map(m => ({ role: m.role, content: m.content.slice(0, 6000) }));
     while (msgs.length && msgs[0].role !== 'user') msgs.shift();
