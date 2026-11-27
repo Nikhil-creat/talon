@@ -1,0 +1,9 @@
+services:
+  agent:
+    build: .
+    ports: ["8000:8000"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+    restart: unless-stopped

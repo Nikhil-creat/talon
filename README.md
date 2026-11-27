@@ -24,3 +24,8 @@ Add the domain under Worker, Settings, Domains and Routes. Then replace the work
 
 ## v6 additions
 AI role detection from resume (with rules fallback), search filters, guided apply with clipboard drafts, email-apply links, recruiter reply assistant, CSP and HSTS headers. The footer shows the build version.
+
+## v7
+Mission Control rebuilt as a dashboard: 12 filters, BM25 evidence retrieval from your resume, cited drafts with an Auditor check, a visible agent run log, RemoteOK as a third feed.
+Optional `service/` (FastAPI, Dockerfile, compose) mirrors scoring and retrieval for self-hosting: `cd service && docker compose up --build`. CNN form detection and the browser worker are not included yet.
+The Content-Security-Policy header from v6 was removed because it blocked fonts and images.
