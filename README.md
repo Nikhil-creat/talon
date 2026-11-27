@@ -13,7 +13,11 @@ See the commands in the chat guide. Deploy: Cloudflare dashboard, Workers & Page
 ## Scope
 Front end, console (fit scorer, grounded writer, hash-chained ledger), PWA and AI function. The agent backend (LangGraph, Temporal, Vault, browser workers) is a separate service, built in phases.
 
-## Mission Control and automation
+## Mission Control and automation (clean URLs: /apply, /builder, /console)
 `public/apply.html`: profile, job discovery (open feeds via `/api/jobs`), fit gate, AI drafts, pipeline, CSV/JSON export, offline cache.
 Daily cron (03:00 UTC) in `wrangler.toml` sends matches to Telegram. Secrets: PROFILE_JSON, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID.
 Submission stays human-approved by design.
+
+## Custom domain
+Add the domain under Worker, Settings, Domains and Routes. Then replace the workers.dev host everywhere:
+`grep -rl "talon.23641a05k6.workers.dev" public | xargs sed -i 's#talon.23641a05k6.workers.dev#YOURDOMAIN.com#g'`

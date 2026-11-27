@@ -1,0 +1,14 @@
+# TALON
+
+> TALON is a human-approved AI job and internship application engine. It finds roles from open job feeds, scores fit against your profile, drafts grounded resume bullets and cover notes from verified facts only, tracks every application, and exports the pipeline as CSV or JSON. It never submits applications, bypasses CAPTCHAs or signs declarations on your behalf.
+
+## Pages
+- [Home](https://talon.23641a05k6.workers.dev/): overview of the six-agent pipeline
+- [Mission Control](https://talon.23641a05k6.workers.dev/apply): profile, resume upload, job search, pipeline, automations
+- [Console](https://talon.23641a05k6.workers.dev/console): fit scorer, grounded writer, hash-chained ledger
+- [Builder](https://talon.23641a05k6.workers.dev/builder): about the builder, Nikhil Chary Sriramoju
+- [Privacy](https://talon.23641a05k6.workers.dev/privacy): data handling
+
+## Notes
+- Profile and pipeline data stay in the visitor's browser.
+- The /api/ endpoints are for the site's own use.
