@@ -29,3 +29,6 @@ AI role detection from resume (with rules fallback), search filters, guided appl
 Mission Control rebuilt as a dashboard: 12 filters, BM25 evidence retrieval from your resume, cited drafts with an Auditor check, a visible agent run log, RemoteOK as a third feed.
 Optional `service/` (FastAPI, Dockerfile, compose) mirrors scoring and retrieval for self-hosting: `cd service && docker compose up --build`. CNN form detection and the browser worker are not included yet.
 The Content-Security-Policy header from v6 was removed because it blocked fonts and images.
+
+## v8: auto-send and self-check
+Postings that list an application email can be emailed automatically (Brevo). Secrets: BREVO_API_KEY, BREVO_SENDER (a sender verified in Brevo), SEND_PASSCODE (your own passphrase). Sending is off unless the user ticks the authorization box and enters the passcode. Other postings stay guided. Agents tab has a self-check; the page shows script errors in a banner.
