@@ -12,3 +12,8 @@ See the commands in the chat guide. Deploy: Cloudflare dashboard, Workers & Page
 
 ## Scope
 Front end, console (fit scorer, grounded writer, hash-chained ledger), PWA and AI function. The agent backend (LangGraph, Temporal, Vault, browser workers) is a separate service, built in phases.
+
+## Mission Control and automation
+`public/apply.html`: profile, job discovery (open feeds via `/api/jobs`), fit gate, AI drafts, pipeline, CSV/JSON export, offline cache.
+Daily cron (03:00 UTC) in `wrangler.toml` sends matches to Telegram. Secrets: PROFILE_JSON, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID.
+Submission stays human-approved by design.

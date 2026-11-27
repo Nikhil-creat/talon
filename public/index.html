@@ -36,7 +36,7 @@ h1{position:absolute;left:calc(38*var(--u));top:calc(100*var(--u));font-family:A
 .caps{position:absolute;left:0;right:0;bottom:calc(14*var(--u));height:calc(40*var(--u));display:flex;justify-content:space-between;padding:0 calc(37*var(--u));pointer-events:none}
 .cap{display:flex;align-items:center;gap:calc(14*var(--u))}.cap b{font-family:Archivo;font-stretch:104%;font-weight:300;font-size:calc(33*var(--u))}
 .cap span{border-left:1px solid #ede3da66;padding-left:calc(12*var(--u));font-size:max(10px,11.6*var(--u));line-height:1.3;color:#ede3dad1}
-.hint{position:absolute;left:50%;bottom:calc(70*var(--u));transform:translateX(-50%);font-size:max(10px,11*var(--u));letter-spacing:.14em;text-transform:uppercase;opacity:.7;animation:b 2.2s infinite;pointer-events:auto}
+.mc{position:absolute;left:calc(38*var(--u));top:calc(250*var(--u));pointer-events:auto}h1,.hp,.s2 h2,.s2 p{text-shadow:0 2px 14px #000c}.hint{position:absolute;left:50%;bottom:calc(70*var(--u));transform:translateX(-50%);font-size:max(10px,11*var(--u));letter-spacing:.14em;text-transform:uppercase;opacity:.7;animation:b 2.2s infinite;pointer-events:auto}
 @keyframes b{50%{transform:translate(-50%,6px)}}
 .s2{position:absolute;inset:0;pointer-events:none}.s2>*{opacity:0;transform:translateY(60px);transition:opacity .7s,transform 1.2s cubic-bezier(.16,1,.3,1)}
 .is-s2 .s2>*{opacity:1;transform:none;pointer-events:auto}
@@ -60,7 +60,7 @@ h1{position:absolute;left:calc(38*var(--u));top:calc(100*var(--u));font-family:A
 nav ul{display:none}h1{left:20px;top:92px;font-size:27px;max-width:calc(100vw - 40px)}.hp{left:20px;top:240px;width:62vw;font-size:12.5px}
 .caps{display:none}.word{font-size:calc(250*var(--s)*3.3/3.3*1.0);left:-2vw;top:auto;bottom:20vh}.fg{height:100%}.mnd{height:34vh}
 .s2 h2{left:20px;top:92px;font-size:24px;line-height:28px}.s2 p{left:20px;top:200px;width:calc(100vw - 40px);font-size:13px}
-.cards{left:20px;right:20px;top:370px;grid-template-columns:repeat(3,1fr);gap:8px}.card{height:200px;padding:8px}.card h3{font-size:11px;left:8px;bottom:50px}.card small{font-size:9px;left:8px;right:8px}
+.cards{left:20px;right:20px;top:370px;grid-template-columns:repeat(3,1fr);gap:8px}.card{height:250px;padding:8px}.card h3{font-size:11px;left:8px;bottom:84px}.mc{left:20px;top:360px}.shade{background:linear-gradient(#121110d9,#12111080 45%,#12111040 75%,#12111080)}.card small{font-size:9px;left:8px;right:8px}
 .foot{flex-direction:column;gap:4px;font-size:10px}.fab{display:none}.hint{bottom:26px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
@@ -72,12 +72,12 @@ nav ul{display:none}h1{left:20px;top:92px;font-size:27px;max-width:calc(100vw - 
 <img class="mnd ml" alt="" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261123_071757_11ac0e5d-35f5-4e49-bdab-2cee6a7a2ae3.png&w=1344&q=85">
 <img class="mnd mr" alt="" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261123_071757_11ac0e5d-35f5-4e49-bdab-2cee6a7a2ae3.png&w=1344&q=85"></div>
 <nav class="ui"><a class="logo" href="#" aria-label="TALON home"><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="26"/><circle cx="28" cy="28" r="21" stroke-width=".8" stroke-dasharray="1.5 3"/><path d="M28 14l11 5v9c0 8-5 12-11 15-6-3-11-7-11-15v-9z"/></svg>TALON</a>
-<ul><li><a href="#" data-go="2">Agents</a></li><li><a href="#" data-go="2">Ledger</a></li><li><a href="#" data-go="2">Security</a></li><li><a href="console.html">Console</a></li><li><a href="builder.html">Builder</a></li></ul>
+<ul><li><a href="#" data-go="2">Agents</a></li><li><a href="#" data-go="2">Ledger</a></li><li><a href="#" data-go="2">Security</a></li><li><a href="apply.html">Mission Control</a></li><li><a href="console.html">Console</a></li><li><a href="builder.html">Builder</a></li></ul>
 <button class="cta" id="open">Ask Talon</button></nav>
 <section class="h1"><h1 class="ui">Apply with precision. Never spray and pray.</h1>
 <p class="hp ui">Six agents find, score, tailor and file — you approve every legal step.</p>
 <div class="caps ui"><div class="cap"><b>01</b><span>Grounded resumes,<br>zero invented claims.</span></div><div class="cap"><b>02</b><span>75% fit gate,<br>daily caps.</span></div><div class="cap"><b>03</b><span>CAPTCHAs go to<br>you, never bypassed.</span></div><div class="cap"><b>04</b><span>Every action in a<br>tamper-proof ledger.</span></div></div>
-<button class="hint ui" data-go="2">Scroll to explore</button></section>
+<a class="cta ui mc" href="apply.html">Open Mission Control</a><button class="hint ui" data-go="2">Scroll to explore</button></section>
 <section class="s2"><h2>Six agents,<br>one accountable<br>pipeline.</h2>
 <p>Scout finds roles, Strategist scores fit, Tailor writes from verified evidence, Navigator fills forms, Auditor checks the result, and Follow-up tracks replies. You approve declarations, new portals and low-confidence answers.</p>
 <div class="cards">
@@ -102,7 +102,7 @@ document.getElementById('k').addEventListener('click',()=>{const k=prompt('Paste
 const tg=()=>c.classList.toggle('on');['open','open2','x'].forEach(i=>document.getElementById(i)?.addEventListener('click',tg));
 function add(t,me){const d=document.createElement('div');if(me)d.className='me';d.textContent=t;log.append(d);log.scrollTop=1e9;return d}
 document.getElementById('f').addEventListener('submit',async e=>{e.preventDefault();const q=document.getElementById('q');const t=q.value.trim();if(!t)return;q.value='';add(t,1);hist.push({role:'user',content:t});const w=add('Thinking…');
-try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json','x-user-key':sessionStorage.getItem('k')||''},body:JSON.stringify({messages:hist.slice(-8)})});const j=await r.json();if(!r.ok)throw 0;w.textContent=j.reply+(j.provider?'\n['+j.provider+' · '+j.model+']':'');hist.push({role:'assistant',content:j.reply})}
-catch{w.textContent='The assistant is offline right now. Short version: TALON only applies at 75%+ fit, pauses for CAPTCHAs and legal declarations, and logs every action.'}});
+try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json','x-user-key':sessionStorage.getItem('k')||''},body:JSON.stringify({messages:hist.slice(-8)})});const j=await r.json();if(!r.ok)throw j.error||0;w.textContent=j.reply+(j.provider?'\n['+j.provider+' · '+j.model+']':'');hist.push({role:'assistant',content:j.reply})}
+catch(e){w.textContent=e==='no key configured'?'AI keys are not set on the server yet. Tap Key and paste a Groq or Gemini key, or add secrets in Cloudflare.':'The assistant is offline right now. Short version: TALON only applies at 75%+ fit, pauses for CAPTCHAs and legal declarations, and logs every action.'}});
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
