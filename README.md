@@ -21,3 +21,6 @@ Submission stays human-approved by design.
 ## Custom domain
 Add the domain under Worker, Settings, Domains and Routes. Then replace the workers.dev host everywhere:
 `grep -rl "talon.23641a05k6.workers.dev" public | xargs sed -i 's#talon.23641a05k6.workers.dev#YOURDOMAIN.com#g'`
+
+## v6 additions
+AI role detection from resume (with rules fallback), search filters, guided apply with clipboard drafts, email-apply links, recruiter reply assistant, CSP and HSTS headers. The footer shows the build version.
