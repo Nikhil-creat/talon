@@ -30,5 +30,8 @@ Mission Control rebuilt as a dashboard: 12 filters, BM25 evidence retrieval from
 Optional `service/` (FastAPI, Dockerfile, compose) mirrors scoring and retrieval for self-hosting: `cd service && docker compose up --build`. CNN form detection and the browser worker are not included yet.
 The Content-Security-Policy header from v6 was removed because it blocked fonts and images.
 
-## v8: auto-send and self-check
+## v9: auto-send and self-check
 Postings that list an application email can be emailed automatically (Brevo). Secrets: BREVO_API_KEY, BREVO_SENDER (a sender verified in Brevo), SEND_PASSCODE (your own passphrase). Sending is off unless the user ticks the authorization box and enters the passcode. Other postings stay guided. Agents tab has a self-check; the page shows script errors in a banner.
+
+## v9
+Home page rebuilt in the LITHO particle-cloud style (three.js 0.160, GSAP 3.13 ScrollSmoother and SplitText from jsDelivr). If WebGL or the CDN is unavailable the page falls back to plain content after a few seconds. Other pages share the same palette and fonts.

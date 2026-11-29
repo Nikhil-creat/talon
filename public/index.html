@@ -1,108 +1,201 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>TALON — Human-Approved AI Job & Internship Application Engine</title><meta name="description" content="Find roles, score your fit, draft grounded resumes and track every application. TALON never submits without your approval."><link rel="canonical" href="https://talon.23641a05k6.workers.dev/"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="theme-color" content="#121110"><meta property="og:type" content="website"><meta property="og:site_name" content="TALON"><meta property="og:title" content="TALON — Human-Approved AI Job & Internship Application Engine"><meta property="og:description" content="Find roles, score your fit, draft grounded resumes and track every application. TALON never submits without your approval."><meta property="og:url" content="https://talon.23641a05k6.workers.dev/"><meta property="og:image" content="https://talon.23641a05k6.workers.dev/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="TALON, a human-approved AI job and internship application engine"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="TALON — Human-Approved AI Job & Internship Application Engine"><meta name="twitter:description" content="Find roles, score your fit, draft grounded resumes and track every application. TALON never submits without your approval."><meta name="twitter:image" content="https://talon.23641a05k6.workers.dev/og.png"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"TALON","url":"https://talon.23641a05k6.workers.dev/"},{"@type":"SoftwareApplication","name":"TALON","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Find roles, score your fit, draft grounded resumes and track every application. TALON never submits without your approval.","url":"https://talon.23641a05k6.workers.dev/","author":{"@type":"Person","name":"Nikhil Chary Sriramoju","url":"https://talon.23641a05k6.workers.dev/builder"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}</script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="keywords" content="AI job application agent, internship automation, agentic AI, RAG, LangGraph, resume tailoring, Nikhil Chary Sriramoju">
 
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..600&family=Onest:wght@400;500&display=swap" rel="stylesheet">
+
+
+<script>document.documentElement.classList.add('js-anim');setTimeout(function(){if(!window.__talonReady){document.documentElement.classList.remove('js-anim');var l=document.getElementById('loader');if(l)l.remove()}},8000)</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/","gsap":"https://cdn.jsdelivr.net/npm/gsap@3.13.0/index.js","gsap/ScrollTrigger":"https://cdn.jsdelivr.net/npm/gsap@3.13.0/ScrollTrigger.js","gsap/ScrollSmoother":"https://cdn.jsdelivr.net/npm/gsap@3.13.0/ScrollSmoother.js","gsap/SplitText":"https://cdn.jsdelivr.net/npm/gsap@3.13.0/SplitText.js"}}</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <style>
-:root{--deep:#121110;--dark:#1F1815;--soft:#C5794B;--light:#EDE3DA;--u:min(100vw/1440,100vh/810);--s:calc(100vw/1440)}
-*{margin:0;padding:0;box-sizing:border-box}html,body{height:100%;overflow:hidden;background:var(--deep);color:var(--light);font-family:Onest,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overscroll-behavior:none}
-a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-:focus-visible{outline:2px solid var(--soft);outline-offset:3px}
-.stage{position:fixed;inset:0;overflow:hidden;background:radial-gradient(120% 80% at 70% 30%,#5d3827 0%,#1f1815 45%,#121110 100%)}.plate,.mnd{color:transparent;font-size:0}
-.plate{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 1.4s,transform 1.6s cubic-bezier(.25,1,.5,1)}
-.p2{opacity:0}.is-s2 .p2{opacity:1}.is-s2 .p1{opacity:0;transform:scale(1.08)}
-.pre .p1{transform:scale(1.3)}
-.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#121110b8,#1211102e 22%,#0000 40% 75%,#12111059)}
-.fg{position:absolute;left:0;right:0;bottom:0;height:calc(810*var(--s));overflow:hidden;pointer-events:none}
-.word{position:absolute;left:calc(-30*var(--s));top:calc(452*var(--s));font-family:Archivo;font-stretch:125%;font-weight:600;font-size:calc(340*var(--s));line-height:1;letter-spacing:-.035em;white-space:nowrap}
-.word i{font-style:normal;display:inline-block;transition:transform .55s cubic-bezier(.32,0,.67,0),opacity .8s cubic-bezier(.33,1,.68,1)}
-.pre .word i{opacity:0;transform:translateY(.06em)}
-.is-s2 .word i{transform:translateY(120%)}.is-s2 .word i:nth-child(n){transition-delay:calc(var(--i)*65ms)}
-.word i{transition-delay:calc(.6s + var(--i)*90ms)}.is-s2 .word i{transition-delay:calc(var(--i)*65ms)}
-.mnd{position:absolute;left:0;bottom:0;width:100%;height:calc(810*var(--s)*.64);object-fit:fill;transition:transform 1.7s cubic-bezier(.25,1,.5,1)}
-.ml{clip-path:inset(0 50% 0 0)}.mr{clip-path:inset(0 0 0 50%)}
-.pre .ml{transform:translateX(-45%)}.pre .mr{transform:translateX(45%)}
-.is-s2 .ml{transform:translateX(-51%);transition-duration:.6s}.is-s2 .mr{transform:translateX(51%);transition-duration:.5s}
-nav{position:absolute;top:0;left:0;right:0;height:calc(86*var(--u));display:flex;align-items:center;justify-content:space-between;padding:0 calc(30*var(--u)) 0 calc(26*var(--u));z-index:5}
-.logo{display:flex;align-items:center;gap:12px;font-family:Archivo;font-stretch:125%;font-weight:600;letter-spacing:.04em;font-size:max(13px,16*var(--u))}
-.logo svg{width:max(40px,48*var(--u));fill:none;stroke:var(--light);stroke-width:1.6}
-nav ul{list-style:none;display:flex;gap:calc(60*var(--u));position:absolute;left:calc(436*var(--u))}
-nav li a{font-size:max(11px,12.5*var(--u));font-weight:500;letter-spacing:.02em;text-transform:uppercase;opacity:.92;transition:opacity .3s;padding:6px 0;display:inline-block}
-nav li a:hover{opacity:.6}
-.cta{border:1px solid #ede3da66;padding:9px 18px;font-size:max(11px,12.5*var(--u));text-transform:uppercase;letter-spacing:.04em;transition:background .3s,color .3s}.cta:hover{background:var(--light);color:var(--deep)}
-.ui{transition:opacity .5s,transform .8s cubic-bezier(.33,1,.68,1)}.pre .ui,.pre nav{opacity:0}
-.h1{position:absolute;inset:0;pointer-events:none}.is-s2 .h1 .ui{opacity:0;transform:translateY(-20px)}
-h1{position:absolute;left:calc(38*var(--u));top:calc(100*var(--u));font-family:Archivo;font-stretch:100%;font-weight:400;font-size:calc(46*var(--u));line-height:1.2;letter-spacing:-.012em;text-transform:uppercase;max-width:calc(1160*var(--u))}
-.hp{position:absolute;left:calc(1210*var(--u));top:calc(104*var(--u));width:calc(194*var(--u));font-size:max(11px,12.6*var(--u));line-height:1.4;color:#ede3dadb}
-.caps{position:absolute;left:0;right:0;bottom:calc(14*var(--u));height:calc(40*var(--u));display:flex;justify-content:space-between;padding:0 calc(37*var(--u));pointer-events:none}
-.cap{display:flex;align-items:center;gap:calc(14*var(--u))}.cap b{font-family:Archivo;font-stretch:104%;font-weight:300;font-size:calc(33*var(--u))}
-.cap span{border-left:1px solid #ede3da66;padding-left:calc(12*var(--u));font-size:max(10px,11.6*var(--u));line-height:1.3;color:#ede3dad1}
-.mc{position:absolute;left:calc(38*var(--u));top:calc(250*var(--u));pointer-events:auto}h1,.hp,.s2 h2,.s2 p{text-shadow:0 2px 14px #000c}.hint{position:absolute;left:50%;bottom:calc(70*var(--u));transform:translateX(-50%);font-size:max(10px,11*var(--u));letter-spacing:.14em;text-transform:uppercase;opacity:.7;animation:b 2.2s infinite;pointer-events:auto}
-@keyframes b{50%{transform:translate(-50%,6px)}}
-.s2{position:absolute;inset:0;pointer-events:none}.s2>*{opacity:0;transform:translateY(60px);transition:opacity .7s,transform 1.2s cubic-bezier(.16,1,.3,1)}
-.is-s2 .s2>*{opacity:1;transform:none;pointer-events:auto}
-.s2 h2{position:absolute;left:calc(74*var(--u));top:calc(124*var(--u));font-family:Archivo;font-stretch:90%;font-weight:400;font-size:calc(37.7*var(--u));line-height:calc(43*var(--u));text-transform:uppercase}
-.s2 p{position:absolute;left:calc(74*var(--u));top:calc(289*var(--u));width:calc(300*var(--u));font-size:max(11px,14.2*var(--u));line-height:1.5;color:#ede3dadb;transition-delay:.1s}
-.cards{position:absolute;left:calc(560*var(--u));top:calc(330*var(--u));display:grid;grid-template-columns:repeat(3,calc(250*var(--u)));gap:calc(19*var(--u))}
-.card{position:relative;height:calc(330*var(--u));background:var(--dark);border:1px solid #ede3da1f;overflow:hidden;text-align:left;display:block;padding:calc(16*var(--u))}
-.card:before{content:"";position:absolute;inset:0;background:var(--img) var(--pos)/200% 200%;transition:transform .9s cubic-bezier(.16,1,.3,1);opacity:.85}.card:hover:before{transform:scale(1.05)}
-.card:after{content:"";position:absolute;inset:0;background:linear-gradient(#12111000 30%,#121110e0)}
-.card>*{position:relative;z-index:1}.card h3{position:absolute;left:calc(16*var(--u));bottom:calc(60*var(--u));font-size:max(13px,17*var(--u));font-weight:500;text-transform:uppercase;letter-spacing:.02em}
-.card small{position:absolute;left:calc(16*var(--u));right:calc(16*var(--u));bottom:calc(14*var(--u));font-size:max(10px,11.5*var(--u));line-height:1.4;color:#ede3dacc}
-.foot{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:20px;padding:calc(14*var(--u)) calc(30*var(--u));font-size:max(10px,11.5*var(--u));color:#ede3dab3;background:linear-gradient(#0000,#121110e6)}
-.foot nav2{display:flex;gap:20px}.foot a:hover{color:var(--soft)}
-.fab{position:absolute;right:calc(30*var(--u));top:calc(560*var(--u));z-index:6}
-#chat{position:fixed;right:16px;bottom:16px;width:min(380px,calc(100vw - 32px));height:min(520px,70vh);background:#1f1815f2;border:1px solid #ede3da33;backdrop-filter:blur(14px);display:none;flex-direction:column;z-index:20}
-#chat.on{display:flex}#chat header{padding:14px 16px;border-bottom:1px solid #ede3da1f;display:flex;justify-content:space-between;font-weight:500}
-#log{flex:1;overflow:auto;padding:14px 16px;font-size:14px;line-height:1.5;display:flex;flex-direction:column;gap:10px}
-#log div{max-width:88%;padding:9px 12px;background:#ede3da14}#log .me{align-self:flex-end;background:var(--soft);color:#121110}
-#chat form{display:flex;border-top:1px solid #ede3da1f}#chat input{flex:1;background:none;border:0;color:var(--light);padding:14px 16px;font:inherit;font-size:14px}#chat input:focus{outline:none}#chat form button{padding:0 18px;color:var(--soft);font-weight:500}
-@media (max-width:820px){:root{--u:min(100vw/430,100vh/860)}
-nav ul{display:none}h1{left:20px;top:92px;font-size:27px;max-width:calc(100vw - 40px)}.hp{left:20px;top:240px;width:62vw;font-size:12.5px}
-.caps{display:none}.word{font-size:calc(250*var(--s)*3.3/3.3*1.0);left:-2vw;top:auto;bottom:20vh}.fg{height:100%}.mnd{height:34vh}
-.s2 h2{left:20px;top:92px;font-size:24px;line-height:28px}.s2 p{left:20px;top:200px;width:calc(100vw - 40px);font-size:13px}
-.cards{left:20px;right:20px;top:370px;grid-template-columns:repeat(3,1fr);gap:8px}.card{height:250px;padding:8px}.card h3{font-size:11px;left:8px;bottom:84px}.mc{left:20px;top:360px}.shade{background:linear-gradient(#121110d9,#12111080 45%,#12111040 75%,#12111080)}.card small{font-size:9px;left:8px;right:8px}
-.foot{flex-direction:column;gap:4px;font-size:10px}.fab{display:none}.hint{bottom:26px}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@font-face{font-family:"Oswald Variable";src:url(https://cdn.jsdelivr.net/fontsource/fonts/oswald:vf@latest/latin-wght-normal.woff2) format("woff2-variations");font-weight:200 700;font-display:swap}
+@font-face{font-family:"Montserrat Variable";src:url(https://cdn.jsdelivr.net/fontsource/fonts/montserrat:vf@latest/latin-wght-normal.woff2) format("woff2-variations");font-weight:100 900;font-display:swap}
+:root{--bg:#120f0b;--head:#0c0a07;--text:#f4ece2;--muted:#b9a993;--body:#d9ccb9;--sand:#c47a52}
+*{box-sizing:border-box;margin:0;padding:0;border:0 solid}ul{list-style:none}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;cursor:pointer}
+html{background:var(--bg)}body{background:var(--bg);color:var(--text);font-family:"Montserrat Variable",system-ui,sans-serif;line-height:1.5;overflow-x:hidden}
+:focus-visible{outline:2px solid var(--sand);outline-offset:3px}
+@media (min-width:1024px) and (pointer:fine){body,a,button{cursor:none}#cursor{display:block}}
+canvas#gl{position:fixed;top:0;left:0;z-index:-1}
+.container{width:100%;margin:0 auto;padding:0 1rem}@media(min-width:640px){.container{max-width:640px}}@media(min-width:768px){.container{max-width:768px}}@media(min-width:1024px){.container{max-width:1024px}}@media(min-width:1280px){.container{max-width:1280px}}@media(min-width:1536px){.container{max-width:1536px}}
+.text-outline{color:transparent;-webkit-text-stroke:1px var(--text)}@media(min-width:1024px){.text-outline{-webkit-text-stroke:2px var(--text)}}
+.title{font-family:"Oswald Variable",Impact,sans-serif;font-weight:600;line-height:1em;margin-bottom:1rem;font-size:50px}@media(min-width:768px){.title{font-size:84px}}@media(min-width:1280px){.title{font-size:104px}}
+.subtitle{font-weight:200;font-size:1.25rem;line-height:1.3;color:var(--body)}@media(min-width:1024px){.subtitle{font-size:1.5rem}}.subtitle strong{font-weight:600;color:var(--text)}
+#main-header{position:fixed;top:0;left:0;width:100%;z-index:40;background:var(--head);padding:.75rem 0}
+#main-header nav{display:flex;justify-content:space-between;align-items:center;padding:0 1rem}
+.logo{display:inline-flex;align-items:center;gap:.08em;min-height:28px;font-weight:900;font-size:22px;letter-spacing:.14em;line-height:1}
+.logo i{display:inline-block;width:.82em;height:.82em;border-radius:50%;background:var(--text)}
+.nav-list{display:flex;align-items:center;gap:2rem;font-size:18px;font-weight:400}.nav-list>li>a,.nav-list>li>button{display:inline-flex;align-items:center;min-height:28px}
+.burger{display:flex;align-items:center;justify-content:center;width:40px;height:40px}.burger svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.has-dropdown{position:relative}.dropdown{position:absolute;top:100%;right:0;width:max-content;display:flex;flex-direction:column;align-items:flex-end;padding-top:1.5rem;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.has-dropdown:hover .dropdown,.has-dropdown.open .dropdown{opacity:1;visibility:visible}
+.dropdown li{transition:padding-right .15s cubic-bezier(.4,0,.2,1)}.dropdown li:hover{padding-right:1rem}.dropdown a,.dropdown button{display:block;padding:1rem 0;font-size:18px}.dropdown .close{display:none}
+@media(max-width:1023px){.dropdown{position:fixed;top:100%;left:0;right:0;height:100vh;padding:1.5rem 1rem 0;background:var(--head)}.dropdown .close{display:block;margin-top:2.5rem;text-decoration:underline}}
+@media(max-width:640px){.nav-list{gap:1rem;font-size:14px}.nav-list .hide-sm{display:none}}
+#loader{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;font-weight:200;font-size:20px;letter-spacing:4px;background:var(--bg)}#loader h3{margin-right:.5rem;font-weight:200}
+#cursor{display:none;position:fixed;z-index:100;width:16px;height:16px;aspect-ratio:1;border-radius:50%;background:#fff;pointer-events:none;transform:translate(-50%,-50%);mix-blend-mode:difference;left:-40px;top:-40px}
+.js-anim #content,.js-anim #main-header{opacity:0}.js-anim #main-title{opacity:1}.js-anim #main-description,.js-anim .hero-cta{opacity:0}
+section{position:relative}
+#home{min-height:100vh;display:flex;align-items:flex-end;padding:5rem 0 4rem}@media(min-width:1024px){#home{padding:0 0 9vh;margin-bottom:50vh}}
+#home .container{max-width:none;padding:0 1rem}
+#main-title{font-family:"Oswald Variable",Impact,sans-serif;font-weight:700;white-space:nowrap;line-height:.9;margin-bottom:.12em;letter-spacing:.005em;font-size:var(--fit,100px)}
+#main-description{max-width:560px;font-size:1.25rem;line-height:1.35}@media(min-width:1024px){#main-description{font-size:1.5rem}}@media(min-width:1920px){#main-description{font-size:2rem;max-width:760px}}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:1.5rem}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border:1px solid var(--text);border-radius:999px;font-weight:600;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase;transition:background .25s,color .25s}.btn:hover,.btn.solid{background:var(--text);color:var(--bg)}.btn.solid:hover{background:transparent;color:var(--text)}
+#craft{min-height:100vh;padding:6rem 0;display:flex;flex-direction:column;justify-content:center}@media(min-width:1024px){#craft{padding:7rem 0;margin-bottom:50vh}}
+.ov{overflow:hidden}.strip{display:flex;white-space:nowrap;width:max-content}
+.marquee{font-family:"Oswald Variable",Impact,sans-serif;font-weight:600;line-height:1.05;font-size:60px;margin-bottom:16rem}@media(min-width:768px){.marquee{font-size:100px}}@media(min-width:1280px){.marquee{font-size:140px;margin-bottom:22rem}}
+.marquee span{margin-right:2rem}@media(min-width:768px){.marquee span{margin-right:2.5rem}}@media(min-width:1280px){.marquee span{margin-right:5rem}}
+.cols{display:grid;gap:2.5rem}@media(min-width:768px){.cols{grid-template-columns:repeat(2,1fr);gap:3rem 5rem}}@media(min-width:1024px){.cols{grid-template-columns:repeat(4,1fr)}}
+.cols h3{font-family:"Oswald Variable",Impact,sans-serif;font-weight:600;font-size:2rem;line-height:1.2;border-bottom:1px solid var(--text);padding-bottom:.9rem;margin-bottom:1rem}
+.cols li{position:relative;z-index:10;padding:.3rem 0;font-size:1.05rem;font-weight:400;color:var(--muted)}.cols li:before{content:"";position:absolute;left:-.5rem;right:-.5rem;bottom:.3rem;top:100%;background:#fff;transition:all .7s cubic-bezier(0,0,.2,1)}.cols li:hover:before{top:0}.cols li div{position:relative;mix-blend-mode:difference}
+#guild{min-height:100vh;padding:5rem 0;display:flex;flex-direction:column;justify-content:center}@media(min-width:1024px){#guild{padding:10rem 0}}
+.guild-copy{max-width:460px;margin:0 auto;text-align:center;line-height:1.2}.guild-copy .subtitle{font-size:1.15rem;line-height:1.3}.built{margin-top:1.5rem;font-size:.9rem;color:var(--muted);line-height:1.5}.built a{color:var(--text);text-decoration:underline}
+.strip-row{font-family:"Oswald Variable",Impact,sans-serif;font-weight:600;line-height:1em;font-size:48px}@media(min-width:1024px){.strip-row{font-size:80px}}@media(min-width:1536px){.strip-row{font-size:92px}}
+.strip-row.first{margin-top:4rem}.strip-row+.strip-row,.ov+.ov .strip-row{margin-top:2.25rem}@media(min-width:1024px){.strip-row.first{margin-top:6rem}}
+.member{display:inline-flex;align-items:flex-start;margin-right:2rem}.member:after{content:"";width:8px;height:8px;border-radius:50%;background:var(--text);flex:none;margin:.5em 0 0 2rem}@media(min-width:768px){.member{margin-right:2.5rem}.member:after{margin-left:2.5rem}}@media(min-width:1024px){.member{margin-right:3rem}.member:after{margin-left:3rem}}
+.who{display:flex;flex-direction:column;align-items:center}.role{font-family:"Montserrat Variable",sans-serif;font-weight:400;font-size:.95rem;margin-top:.6rem;color:var(--muted)}.in{font-family:"Montserrat Variable",sans-serif;font-weight:700;font-size:.95rem;padding:.25rem .4rem;min-height:24px}
+#end{height:30vh;display:flex;align-items:flex-end}.site-foot{width:100%;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;padding:0 1rem 1.25rem;font-size:.85rem;color:var(--muted)}.site-foot nav{display:flex;flex-wrap:wrap;gap:6px 18px}.site-foot a:hover{color:var(--text)}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}.ch{display:inline-block}
+#chat{position:fixed;right:16px;bottom:16px;width:min(380px,calc(100vw - 32px));height:min(520px,70vh);background:#1a1510f2;border:1px solid #f4ece233;backdrop-filter:blur(14px);display:none;flex-direction:column;z-index:60}#chat.on{display:flex}
+#chat header{padding:14px 16px;border-bottom:1px solid #f4ece21f;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:600}#chat header button{padding:4px 8px}
+#log{flex:1;overflow:auto;padding:14px 16px;font-size:14px;line-height:1.5;display:flex;flex-direction:column;gap:10px}#log div{max-width:88%;padding:9px 12px;background:#f4ece214;white-space:pre-wrap}#log .me{align-self:flex-end;background:var(--sand);color:#120f0b}
+#chat form{display:flex;border-top:1px solid #f4ece21f}#chat input{flex:1;background:none;color:var(--text);padding:14px 16px;font:inherit;font-size:14px;border:0}#chat input:focus{outline:none}#chat form button{padding:0 18px;color:var(--sand);font-weight:600}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style></head><body>
-<main class="stage pre" id="st">
-<img onerror="this.style.display='none'" class="plate p1" fetchpriority="high" alt="Iron gate in a stone courtyard glowing with molten orange light" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261123_061107_c3030a30-c49e-4b74-be3f-c8a0750c193b.png&w=1344&q=85">
-<img onerror="this.style.display='none'" class="plate p2" alt="Three-quarter view of the courtyard gate with a diagonal skylight" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261123_061140_af2262a5-c52c-472a-be3c-ccfbdf621c3a.png&w=1344&q=85">
-<div class="shade"></div>
-<div class="fg"><div class="word" aria-hidden="true"><span style="display:inline-block;transform:scaleX(1.05);transform-origin:top left"><i style="--i:0">T</i><i style="--i:1">A</i><i style="--i:2">L</i><i style="--i:3">O</i><i style="--i:4">N</i></span></div>
-<img onerror="this.style.display='none'" class="mnd ml" alt="Charcoal rock mounds with an orange rim light" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261123_071757_11ac0e5d-35f5-4e49-bdab-2cee6a7a2ae3.png&w=1344&q=85">
-<img onerror="this.style.display='none'" class="mnd mr" alt="" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261123_071757_11ac0e5d-35f5-4e49-bdab-2cee6a7a2ae3.png&w=1344&q=85"></div>
-<nav class="ui"><a class="logo" href="#" aria-label="TALON home"><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="26"/><circle cx="28" cy="28" r="21" stroke-width=".8" stroke-dasharray="1.5 3"/><path d="M28 14l11 5v9c0 8-5 12-11 15-6-3-11-7-11-15v-9z"/></svg>TALON</a>
-<ul><li><a href="#" data-go="2">Agents</a></li><li><a href="#" data-go="2">Ledger</a></li><li><a href="#" data-go="2">Security</a></li><li><a href="/apply">Mission Control</a></li><li><a href="/console">Console</a></li><li><a href="/builder">Builder</a></li></ul>
-<button class="cta" id="open">Ask Talon</button></nav>
-<section class="h1"><h1 class="ui">Apply with precision. Never spray and pray.</h1>
-<p class="hp ui">Six agents find, score, tailor and file — you approve every legal step.</p>
-<div class="caps ui"><div class="cap"><b>01</b><span>Grounded resumes,<br>zero invented claims.</span></div><div class="cap"><b>02</b><span>75% fit gate,<br>daily caps.</span></div><div class="cap"><b>03</b><span>CAPTCHAs go to<br>you, never bypassed.</span></div><div class="cap"><b>04</b><span>Every action in a<br>tamper-proof ledger.</span></div></div>
-<a class="cta ui mc" href="/apply">Open Mission Control</a><button class="hint ui" data-go="2">Scroll to explore</button></section>
-<section class="s2"><h2>Six agents,<br>one accountable<br>pipeline.</h2>
-<p>Scout finds roles, Strategist scores fit, Tailor writes from verified evidence, Navigator fills forms, Auditor checks the result, and Follow-up tracks replies. You approve declarations, new portals and low-confidence answers.</p>
-<div class="cards">
-<a class="card" href="#" style="--img:url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261123_061140_b66e0e91-d128-4f2f-9076-3a6fee12924e.png&w=1024&q=85');--pos:0 0"><h3>Scout &amp; fit score</h3><small>Deduplicates listings, flags ghost jobs, ranks 0–100.</small></a>
-<a class="card" href="#" style="--img:url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261123_061140_b66e0e91-d128-4f2f-9076-3a6fee12924e.png&w=1024&q=85');--pos:100% 0"><h3>Grounded tailoring</h3><small>Every resume line maps to a verified project or metric.</small></a>
-<a class="card" href="#" style="--img:url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261123_061140_b66e0e91-d128-4f2f-9076-3a6fee12924e.png&w=1024&q=85');--pos:0 100%"><h3>Vision navigator</h3><small>DOM plus CNN detection for hard forms, humans for the rest.</small></a></div>
-<button class="cta fab" id="open2">Ask Talon</button>
-<div class="foot"><span>© 2026 TALON v8 · built by Nikhil Chary Sriramoju · human-approved applications only.</span><span class="n2"><a href="#" data-go="1">Back to top</a> &nbsp; <a href="/builder">Builder</a> &nbsp; <a href="/console">Console</a> &nbsp; <a href="/privacy">Privacy</a> &nbsp; <a href="https://github.com/" rel="noopener">GitHub</a></span></div></section>
-</main>
-<aside id="chat" aria-label="Ask Talon"><header><span>Ask Talon</span><button id="k" aria-label="Use my API key">Key</button><button id="x" aria-label="Close">✕</button></header><div id="log"><div>Ask how scoring, approvals or security work.</div></div><form id="f"><input id="q" placeholder="Type a question" autocomplete="off" required><button>Send</button></form></aside>
+<div id="loader" role="status" aria-live="polite"><h3>TALON</h3><span id="counter">0</span><span>%</span></div>
+<div id="cursor" aria-hidden="true"></div>
+<header id="main-header"><nav aria-label="Main"><a href="#home" class="logo" data-cursor="400" aria-label="TALON home">TAL<i></i>N</a>
+<ul class="nav-list"><li><a href="/apply" data-cursor="100">Mission Control</a></li><li class="hide-sm"><button class="ask" data-cursor="100">Ask TALON</button></li>
+<li class="has-dropdown"><span class="burger" data-cursor="100" role="button" tabindex="0" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></span>
+<ul class="dropdown"><li><a href="#home">Home</a></li><li><a href="#craft">Pipeline</a></li><li><a href="#guild">Guardrails</a></li><li><a href="/console">Console</a></li><li><a href="/builder">Builder</a></li><li><button class="ask">Ask TALON</button></li><li class="close"><span>close</span></li></ul></li></ul></nav></header>
+<aside id="chat" aria-label="Ask TALON"><header><span>Ask TALON</span><span><button id="k" aria-label="Use my API key">Key</button><button id="x" aria-label="Close">✕</button></span></header><div id="log"><div>Ask how scoring, approvals or security work.</div></div><form id="f"><input id="q" placeholder="Type a question" autocomplete="off" required><button>Send</button></form></aside>
+<div id="smooth-wrapper"><div id="smooth-content"><main id="content">
+<section id="home"><div class="container"><h1 id="main-title" class="title">APPLY <span class="text-outline">WITH</span> PRECISION</h1>
+<p id="main-description" class="subtitle">Six agents <strong>find roles</strong>, score your fit and draft from <strong>verified evidence</strong>, so every application is prepared in minutes. <strong>You approve every submission.</strong></p>
+<div class="hero-cta"><a class="btn solid" href="/apply" data-cursor="100">Open Mission Control</a><button class="btn ask" data-cursor="100">Ask TALON</button></div></div></section>
+<section id="craft"><div class="ov"><h2 class="marquee strip" data-duration="30"><span class="text-outline">The pipeline</span><span>The pipeline</span></h2></div>
+<div class="container"><div class="cols">
+<div class="words-splitted" data-amount="1"><h3>Discover</h3><ul><li><div>Open job feeds</div></li><li><div>Role detection from your resume</div></li><li><div>Duplicate-free results</div></li></ul></div>
+<div class="words-splitted" data-amount="1"><h3>Match</h3><ul><li><div>Twelve smart filters</div></li><li><div>Fit score with a 75% gate</div></li><li><div>Skills matched per job</div></li></ul></div>
+<div class="words-splitted" data-amount="1"><h3>Draft</h3><ul><li><div>BM25 evidence retrieval</div></li><li><div>Cited resume bullets</div></li><li><div>Auditor and interview prep</div></li></ul></div>
+<div class="words-splitted" data-amount="1"><h3>Apply</h3><ul><li><div>Guided apply</div></li><li><div>Email auto-send</div></li><li><div>Ledger and CSV export</div></li></ul></div></div></div></section>
+<section id="guild"><div class="container"><div class="guild-copy words-splitted" data-amount="3"><h2 class="title">YOU<br><span class="text-outline">APPROVE</span><br>EVERY STEP</h2>
+<p class="subtitle">TALON never bypasses CAPTCHAs, signs declarations or applies below your fit gate. <strong>Human-approved</strong>, <strong>cited</strong> and <strong>auditable</strong> from the first search to the last export.</p></div>
+<p class="built" style="text-align:center">Built by <a href="/builder">Nikhil Chary Sriramoju</a> · B.Tech CSE · ML and data analytics intern · NASSCOM · IBM SkillsBuild · Reliance Foundation</p></div></section>
+<div class="ov"><h3 class="strip-row strip first" data-duration="32"><span class="member"><span class="who"><span class="name">Scout</span><span class="role">Job feeds</span><a class="in" href="/apply" data-cursor="60" aria-label="Open Mission Control">→</a></span></span><span class="member"><span class="who"><span class="name text-outline">Strategist</span><span class="role">Fit score</span><a class="in" href="/apply" data-cursor="60" aria-label="Open Mission Control">→</a></span></span><span class="member"><span class="who"><span class="name">Tailor</span><span class="role">Cited drafts</span><a class="in" href="/apply" data-cursor="60" aria-label="Open Mission Control">→</a></span></span><span class="member"><span class="who"><span class="name text-outline">Navigator</span><span class="role">Guided apply</span><a class="in" href="/apply" data-cursor="60" aria-label="Open Mission Control">→</a></span></span></h3></div>
+<div class="ov"><h3 class="strip-row strip" data-duration="35" data-direction="reverse"><span class="member"><span class="who"><span class="name">Auditor</span><span class="role">Evidence check</span><a class="in" href="/apply" data-cursor="60" aria-label="Open Mission Control">→</a></span></span><span class="member"><span class="who"><span class="name text-outline">Follow-up</span><span class="role">Reply assist</span><a class="in" href="/apply" data-cursor="60" aria-label="Open Mission Control">→</a></span></span><span class="member"><span class="who"><span class="name">Groq</span><span class="role">Fast AI</span><a class="in" href="/console" data-cursor="60" aria-label="Open Console">→</a></span></span><span class="member"><span class="who"><span class="name text-outline">Gemini</span><span class="role">Auto model</span><a class="in" href="/console" data-cursor="60" aria-label="Open Console">→</a></span></span></h3></div>
+<div class="ov"><h3 class="strip-row strip" data-duration="30"><span class="member"><span class="who"><span class="name">Claude</span><span class="role">Optional</span><a class="in" href="/console" data-cursor="60" aria-label="Open Console">→</a></span></span><span class="member"><span class="who"><span class="name text-outline">Cloudflare</span><span class="role">Edge</span><a class="in" href="/builder" data-cursor="60" aria-label="Open Builder">→</a></span></span><span class="member"><span class="who"><span class="name">Docker</span><span class="role">Service</span><a class="in" href="/builder" data-cursor="60" aria-label="Open Builder">→</a></span></span><span class="member"><span class="who"><span class="name text-outline">Ledger</span><span class="role">Hash chain</span><a class="in" href="/console" data-cursor="60" aria-label="Open Console">→</a></span></span></h3></div>
+<div id="end"><footer class="site-foot"><span>© 2026 TALON v9 · built by Nikhil Chary Sriramoju · human-approved applications only</span><nav aria-label="Footer"><a href="/apply">Mission Control</a><a href="/console">Console</a><a href="/builder">Builder</a><a href="/privacy">Privacy</a><a href="https://github.com/Nikhil-creat" rel="noopener">GitHub</a></nav></footer></div>
+</main></div></div>
 <script>
-const st=document.getElementById('st');let s=1,lock=true;
-document.fonts.ready.then(()=>setTimeout(()=>{st.classList.remove('pre');setTimeout(()=>lock=false,1450)},120));
-function go(n){if(lock||n===s)return;lock=true;s=n;st.classList.toggle('is-s2',n===2);setTimeout(()=>lock=false,1400)}
-addEventListener('wheel',e=>{e.preventDefault();if(Math.abs(e.deltaY)>4)go(e.deltaY>0?2:1)},{passive:false});
-let y0;addEventListener('touchstart',e=>y0=e.touches[0].clientY,{passive:true});
-addEventListener('touchmove',e=>{e.preventDefault();const d=y0-e.touches[0].clientY;if(Math.abs(d)>30){go(d>0?2:1);y0=e.touches[0].clientY}},{passive:false});
-addEventListener('keydown',e=>{if(/INPUT/.test(e.target.tagName))return;if(['ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();go(2)}if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(1)}});
-document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();go(+g.dataset.go)}});
-const c=document.getElementById('chat'),log=document.getElementById('log'),hist=[];
-document.getElementById('k').addEventListener('click',()=>{const k=prompt('Paste a Groq, Gemini or Claude key. Stored only in this tab.');if(k)sessionStorage.setItem('k',k.trim())});
-const tg=()=>c.classList.toggle('on');['open','open2','x'].forEach(i=>document.getElementById(i)?.addEventListener('click',tg));
-function add(t,me){const d=document.createElement('div');if(me)d.className='me';d.textContent=t;log.append(d);log.scrollTop=1e9;return d}
-document.getElementById('f').addEventListener('submit',async e=>{e.preventDefault();const q=document.getElementById('q');const t=q.value.trim();if(!t)return;q.value='';add(t,1);hist.push({role:'user',content:t});const w=add('Thinking…');
-try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json','x-user-key':sessionStorage.getItem('k')||''},body:JSON.stringify({messages:hist.slice(-8)})});const j=await r.json();if(!r.ok)throw j.error||0;w.textContent=j.reply+(j.provider?'\n['+j.provider+' · '+j.model+']':'');hist.push({role:'assistant',content:j.reply})}
+(function(){var c=document.getElementById('chat'),log=document.getElementById('log'),hist=[];
+function tg(){c.classList.toggle('on')}document.querySelectorAll('.ask').forEach(function(b){b.addEventListener('click',function(){c.classList.add('on');document.getElementById('q').focus()})});document.getElementById('x').addEventListener('click',tg);
+document.getElementById('k').addEventListener('click',function(){var k=prompt('Paste a Groq, Gemini or Claude key. Stored only in this tab.');if(k)sessionStorage.setItem('k',k.trim())});
+function add(t,me){var d=document.createElement('div');if(me)d.className='me';d.textContent=t;log.appendChild(d);log.scrollTop=1e9;return d}
+document.getElementById('f').addEventListener('submit',async function(e){e.preventDefault();var q=document.getElementById('q'),t=q.value.trim();if(!t)return;q.value='';add(t,1);hist.push({role:'user',content:t});var w=add('Thinking…');
+try{var r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json','x-user-key':sessionStorage.getItem('k')||''},body:JSON.stringify({messages:hist.slice(-8)})});var j=await r.json();if(!r.ok)throw j.error||0;w.textContent=j.reply+(j.provider?'\n['+j.provider+' · '+j.model+']':'');hist.push({role:'assistant',content:j.reply})}
 catch(e){w.textContent=e==='no key configured'?'AI keys are not set on the server yet. Tap Key and paste a Groq or Gemini key, or add secrets in Cloudflare.':'The assistant is offline right now. Short version: TALON only applies at 75%+ fit, pauses for CAPTCHAs and legal declarations, and logs every action.'}});
-if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
-</script></body></html>
+var dd=document.querySelector('.has-dropdown');dd.querySelector('.burger').addEventListener('click',function(e){e.stopPropagation();dd.classList.toggle('open')});dd.querySelectorAll('.dropdown a,.close,.dropdown .ask').forEach(function(a){a.addEventListener('click',function(){dd.classList.remove('open')})});document.addEventListener('click',function(e){if(!dd.contains(e.target))dd.classList.remove('open')});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(function(){})})();
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
+import {gsap} from 'gsap';
+import {ScrollTrigger} from 'gsap/ScrollTrigger';
+import {ScrollSmoother} from 'gsap/ScrollSmoother';
+import {SplitText} from 'gsap/SplitText';
+const $=s=>document.querySelector(s),root=document.documentElement;
+const IMG=u=>'https://images.higgs.ai/?default=1&output=webp&url='+encodeURIComponent('https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/'+u)+'&w=1200&q=90';
+const SRC=[IMG('hf_20261127_083329_68b0ca3f-6258-4754-9fba-bd40cf713b1a.png'),IMG('hf_20261127_083327_11ed27de-4ed3-4b0e-84f7-b730a41b8777.png'),IMG('hf_20261127_083329_f17edee0-14be-4e87-9f31-f75cf8a6157b.png')];
+const R=Math.random;
+function sample(img,count,target,byH){const W=img.naturalWidth,H=img.naturalHeight,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(img,0,0);const d=g.getImageData(0,0,W,H).data,N=W*H,lum=new Float32Array(N),obj=new Uint8Array(N);let x0=W,x1=0,y0=H,y1=0;
+for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x,r=d[i*4],gg=d[i*4+1],b=d[i*4+2];lum[i]=(.299*r+.587*gg+.114*b)/255;if(r-b>20&&r>80){obj[i]=1;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}
+if(x1<=x0||y1<=y0)throw new Error('no object');const Rr=Math.max(2,Math.round(W/400)),tmp=new Float32Array(N),bl=new Float32Array(N);
+for(let y=0;y<H;y++)for(let x=0;x<W;x++){let s=0,n=0;for(let k=-Rr;k<=Rr;k++){const q=x+k;if(q>=0&&q<W){s+=lum[y*W+q];n++}}tmp[y*W+x]=s/n}
+for(let y=0;y<H;y++)for(let x=0;x<W;x++){let s=0,n=0;for(let k=-Rr;k<=Rr;k++){const q=y+k;if(q>=0&&q<H){s+=tmp[q*W+x];n++}}bl[y*W+x]=s/n}
+const cum=new Float64Array(N);let tot=0;
+for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;let w=0;if(obj[i]&&x>Rr&&x<W-Rr-1&&y>Rr&&y<H-Rr-1){const edge=Math.abs(bl[i-Rr]-bl[i+Rr])+Math.abs(bl[i-Rr*W]-bl[i+Rr*W]),rim=(!obj[i-1]||!obj[i+1]||!obj[i-W]||!obj[i+W])?1:0;w=.06+Math.pow(lum[i],3)*.5+Math.min(edge*30,4)+rim*3.5}tot+=w;cum[i]=tot}
+if(tot<=0)throw new Error('empty');const cx=(x0+x1)/2,cy=(y0+y1)/2,s=byH?target/(y1-y0):target/(x1-x0),out=new Float32Array(count*3);
+for(let p=0;p<count;p++){const r=R()*tot;let lo=0,hi=N-1;while(lo<hi){const m=(lo+hi)>>1;if(cum[m]>=r)hi=m;else lo=m+1}const px=lo%W+R(),py=Math.floor(lo/W)+R();out[p*3]=(px-cx)*s;out[p*3+1]=-(py-cy)*s;out[p*3+2]=(lum[lo]-.55)*.5+(R()-.5)*.18}return out}
+function fbPavilion(n){const o=new Float32Array(n*3);for(let i=0;i<n;i++){const t=R();let x,y,z;if(t<.4){x=(R()-.5)*13;y=2.2;z=(R()-.5)*5}else if(t<.8){x=-5+Math.floor(R()*4)*3.33+(R()-.5)*.3;y=-2+R()*4.2;z=(R()<.5?-1:1)*1.8+(R()-.5)*.3}else{x=(R()-.5)*13;y=-2.4+R()*.5;z=(R()-.5)*5.5}o[i*3]=x;o[i*3+1]=y*.9;o[i*3+2]=z*.4}return o}
+function fbDome(n){const o=new Float32Array(n*3);for(let i=0;i<n;i++){const rib=Math.floor(R()*20),u=R()<.7?rib/20*Math.PI*2+(R()-.5)*.04:R()*Math.PI*2,v=R()*Math.PI*.45,r=6;o[i*3]=r*Math.sin(v)*Math.cos(u);o[i*3+1]=r*Math.cos(v)-3;o[i*3+2]=r*Math.sin(v)*Math.sin(u)*.5}return o}
+function fbColumn(n){const o=new Float32Array(n*3);for(let i=0;i<n;i++){const a=R()*Math.PI*2,y=(R()-.5)*10.5,r=.9+(Math.sin(a*12)>.7?.08:0);o[i*3]=r*Math.cos(a);o[i*3+1]=y;o[i*3+2]=r*Math.sin(a)*.5}return o}
+const load=src=>new Promise(res=>{const i=new Image();i.crossOrigin='anonymous';const t=setTimeout(()=>res(null),15000);i.onload=()=>{clearTimeout(t);res(i)};i.onerror=()=>{clearTimeout(t);res(null)};i.src=src});
+const VERT=`attribute vec3 position2;attribute vec3 position3;attribute float opacity;attribute float scale;uniform float uProgress;uniform float uTime;uniform vec2 uCursor;varying float vOpacity;varying float vScale;varying float vVawe;varying vec3 vPos;
+void main(){float progress=uProgress*1.999;float f=fract(progress);vec3 posA=mix(position,position2,step(1.,progress));vec3 posB=mix(position2,position3,step(1.,progress));vec3 mixed=mix(posA,posB,smoothstep(.01,.99,f));
+float vawe=sin(smoothstep(.1,.95,f)*3.14159);vawe=vawe*vawe*vawe;vec3 pos=mixed*(1.+vawe*5.);vec4 world=modelMatrix*vec4(pos,1.);world.xyz+=normalize(normal)*vawe*6.*scale;
+float sf=scale*2.-1.;float off=scale*10.;float inten=(.05+vawe*.2)*sf;world.x+=sin(uTime*scale+off)*inten;world.y+=cos(uTime*scale+off)*inten;
+vec2 diff=world.xy-uCursor;float near=1.-smoothstep(0.,4.,length(diff));world.xyz+=normalize(vec3(diff,1.))*near*(.5+vawe);
+float size=clamp(6.*scale,2.,6.);gl_PointSize=1.45*(size+(sin(uTime*5.+off)*.5+.5)*1.9*sf-1.5*vawe*sf)+near*12.;gl_Position=projectionMatrix*viewMatrix*world;vOpacity=opacity;vScale=scale;vVawe=vawe;vPos=world.xyz;}`;
+const FRAG=`uniform float uOpacity;uniform float uIntro;uniform float uTime;uniform vec3 uColorA;uniform vec3 uColorD;varying float vOpacity;varying float vScale;varying float vVawe;varying vec3 vPos;
+float hash(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float noise3(vec3 x){vec3 i=floor(x);vec3 f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(hash(i),hash(i+vec3(1.,0.,0.)),f.x),mix(hash(i+vec3(0.,1.,0.)),hash(i+vec3(1.,1.,0.)),f.x),f.y),mix(mix(hash(i+vec3(0.,0.,1.)),hash(i+vec3(1.,0.,1.)),f.x),mix(hash(i+vec3(0.,1.,1.)),hash(i+vec3(1.,1.,1.)),f.x),f.y),f.z);}
+void main(){float strength=smoothstep(.7,.8,1.-2.*distance(gl_PointCoord,vec2(.5)));if(strength<.01)discard;float pct=noise3((vPos+uTime*.5)*.5)*2.-.5;vec3 col=mix(uColorD,uColorA,pct);vec3 rgb=strength*col;
+float a=vScale*vOpacity*uIntro;a*=(1.-(1.-smoothstep(-3.,1.,vPos.z))*.8)*(1.-vVawe*.3);a*=uOpacity;gl_FragColor=vec4(rgb,a);}`;
+const GV=`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
+const GF=`uniform sampler2D tDiffuse;uniform vec2 uResolution;uniform float uSize;uniform float dpr;uniform float uIntro;uniform float uTime;uniform vec3 uBg;varying vec2 vUv;
+float random(vec2 s){return fract(sin(dot(s,vec2(12.9898,78.233)))*43758.5453);}
+void main(){vec2 st=gl_FragCoord.xy/uResolution;float asp=uResolution.y/uResolution.x;st.y*=asp;vec2 ip=floor(st*uSize);float d=1.-smoothstep(.1,.3,length(ip+.5-st*uSize));d/=dpr*dpr;d*=random(ip*uTime);
+vec3 sc=texture2D(tDiffuse,vUv).rgb;float tcp=max(sc.r,sc.g);float vig=clamp(1.-length(st-vec2(.5,.5*asp))*.9,0.,1.);vec3 outc=mix(uBg+sc,uBg+vec3(d*.15*vig*uIntro),1.-smoothstep(0.,.2,tcp));gl_FragColor=vec4(outc,1.);}`;
+async function init(){
+window.__talonReady=true;
+gsap.registerPlugin(ScrollTrigger,ScrollSmoother,SplitText);
+const mem=navigator.deviceMemory||4,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,isM=innerWidth<=768,desk=matchMedia('(min-width:1024px) and (pointer:fine)').matches;
+if(mem<=1)throw new Error('low memory');
+const COUNT=isM?(mem<=2?15000:25000):60000,dpr=Math.min(devicePixelRatio,2),loaderEl=$('#loader'),counter=$('#counter');
+const renderer=new THREE.WebGLRenderer({antialias:devicePixelRatio<2,powerPreference:'high-performance'});renderer.setPixelRatio(dpr);renderer.setSize(innerWidth,innerHeight);renderer.domElement.id='gl';renderer.domElement.setAttribute('aria-hidden','true');document.body.appendChild(renderer.domElement);
+const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,1000),cam={z:60};camera.position.set(0,0,60);
+const prog={v:0};let done=0;const say=()=>{counter.textContent=Math.round(prog.v)};const tick=()=>{done++;gsap.to(prog,{v:Math.round(done/3*90),duration:.5,onUpdate:say})};
+const imgs=await Promise.all(SRC.map(s=>load(s).then(i=>{tick();return i})));
+const pick=(img,fb,t,h)=>{try{if(!img)throw 0;return sample(img,COUNT,t,h)}catch(e){return fb(COUNT)}};
+const p1=pick(imgs[0],fbPavilion,13,false),p2=pick(imgs[1],fbDome,12,false),p3=pick(imgs[2],fbColumn,10.5,true);
+for(let n=COUNT-1;n>0;n--){const i=Math.floor(R()*n);for(let k=0;k<3;k++){const t=p1[n*3+k];p1[n*3+k]=p1[i*3+k];p1[i*3+k]=t}}
+const rnd3=n=>{const a=new Float32Array(n*3);for(let i=0;i<n;i++){const u=R()*2-1,t=R()*Math.PI*2,s=Math.sqrt(1-u*u);a[i*3]=s*Math.cos(t);a[i*3+1]=s*Math.sin(t);a[i*3+2]=u}return a};
+const U={uOpacity:{value:isM?.5:1},uProgress:{value:0},uIntro:{value:0},uTime:{value:0},uCursor:{value:new THREE.Vector2(0,0)},uColorA:{value:new THREE.Vector3(.851,.722,.573)},uColorD:{value:new THREE.Vector3(.769,.478,.322)}};
+const mk=(n,a2,a3,a1,uni)=>{const g=new THREE.BufferGeometry(),sc=new Float32Array(n),op=new Float32Array(n).fill(1);for(let i=0;i<n;i++)sc[i]=R();g.setAttribute('position',new THREE.BufferAttribute(a1,3));g.setAttribute('position2',new THREE.BufferAttribute(a2,3));g.setAttribute('position3',new THREE.BufferAttribute(a3,3));g.setAttribute('normal',new THREE.BufferAttribute(rnd3(n),3));g.setAttribute('opacity',new THREE.BufferAttribute(op,1));g.setAttribute('scale',new THREE.BufferAttribute(sc,1));const m=new THREE.ShaderMaterial({uniforms:uni,vertexShader:VERT,fragmentShader:FRAG,transparent:true,depthWrite:false,depthTest:true,blending:THREE.AdditiveBlending}),p=new THREE.Points(g,m);p.frustumCulled=false;return p};
+const cloud=mk(COUNT,p2,p3,p1,U);scene.add(cloud);
+const dn=700,dpos=new Float32Array(dn*3);for(let i=0;i<dn*3;i++)dpos[i]=(R()-.5)*20;const dust=mk(dn,dpos.slice(),dpos.slice(),dpos,{...U,uProgress:{value:0}});scene.add(dust);
+const plane=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshBasicMaterial({visible:false}));plane.position.z=1;scene.add(plane);
+let sprite=null;if(desk){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d'),gr=g.createRadialGradient(128,128,0,128,128,128);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,256,256);sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,opacity:.15,depthWrite:false,blending:THREE.AdditiveBlending}));sprite.scale.setScalar(5);scene.add(sprite)}
+const gsz=()=>innerWidth<540?40:innerWidth<768?80:innerWidth<1020?120:innerWidth<1400?200:300;
+const grain=new ShaderPass({uniforms:{tDiffuse:{value:null},uResolution:{value:new THREE.Vector2(innerWidth*dpr,innerHeight*dpr)},uSize:{value:gsz()},dpr:{value:dpr},uIntro:U.uIntro,uTime:U.uTime,uBg:{value:new THREE.Vector3(.0706,.0588,.0431)}},vertexShader:GV,fragmentShader:GF});
+const composer=new EffectComposer(renderer);composer.addPass(new RenderPass(scene,camera));composer.addPass(grain);composer.setSize(innerWidth,innerHeight);
+const fitCloud=()=>cloud.scale.setScalar(Math.min(1,innerWidth/innerHeight/1.25,innerHeight/720));fitCloud();
+/* pointer + cursor */
+const Ra=new THREE.Vector2(-.85,-.45),ray=new THREE.Raycaster(),cur=$('#cursor');let curW=16,Oh=16,Nh=1;
+addEventListener('pointermove',e=>{Ra.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);if(desk){cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px'}});
+document.addEventListener('pointerover',e=>{const c=e.target.closest&&e.target.closest('[data-cursor]');Oh=c?+c.dataset.cursor:16;Nh=c?0:1});
+const clock=new THREE.Clock();let sprS=5;
+renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime,k4=Math.min(1,dt*4);U.uTime.value=t;
+camera.position.x+=(Ra.x*4-camera.position.x)*k4;camera.position.y+=(Ra.y*4-camera.position.y)*k4;camera.position.z=cam.z;camera.lookAt(0,0,0);
+ray.setFromCamera(Ra,camera);const h=ray.intersectObject(plane)[0];if(h){U.uCursor.value.x+=(h.point.x-U.uCursor.value.x)*k4;U.uCursor.value.y+=(h.point.y-U.uCursor.value.y)*k4;if(sprite){sprite.position.x+=(h.point.x-sprite.position.x)*Math.min(1,dt*6);sprite.position.y+=(h.point.y-sprite.position.y)*Math.min(1,dt*6);sprite.position.z=1}}
+if(sprite){sprS+=(Nh*5-sprS)*Math.min(1,dt*10);sprite.scale.setScalar(Math.max(.001,sprS))}
+if(desk){curW+=(Oh-curW)*Math.min(1,dt*10);cur.style.width=cur.style.height=curW+'px'}
+cloud.rotation.y=Math.sin(t*.5)*.15;cloud.rotation.z=Math.sin(-t*.5)*.15;composer.render()});
+/* title fit */
+const fitTitle=()=>{const h=$('#main-title'),c=h.closest('.container'),cs=getComputedStyle(c),av=c.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);h.style.setProperty('--fit','100px');h.style.display='inline-block';const w=h.getBoundingClientRect().width;h.style.display='';h.style.setProperty('--fit',Math.min(100*av/w,innerHeight*.26)+'px')};
+await document.fonts.ready;fitTitle();
+/* scroll */
+const smoother=reduce?null:ScrollSmoother.create({wrapper:'#smooth-wrapper',content:'#smooth-content',smooth:1.5,speed:1,smoothTouch:.2,effects:true});if(smoother)smoother.scrollTo(0,false);
+const sectionH=innerHeight*(isM?1.3:1.5),kk=isM?.5:1;cloud.position.set(0,2.45*kk,0);
+gsap.to(U.uProgress,{value:1,ease:'none',scrollTrigger:{trigger:'#content',scrub:1,start:'top top',end:'+='+sectionH*2}});
+gsap.timeline({scrollTrigger:{trigger:'#content',scrub:1,start:'top top',end:'+='+sectionH*2*7/6}}).to(cloud.position,{x:0,y:-1.1*kk,duration:1,ease:'power3.inOut'}).to(cloud.position,{x:5.3*kk,y:-.4*kk,duration:1,ease:'power3.inOut'});
+if(!reduce)gsap.to(dust.rotation,{x:Math.PI*2,y:Math.PI*2,ease:'none',scrollTrigger:{trigger:document.body,start:'top top',end:'bottom bottom',scrub:1}});
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{if(!smoother)return;e.preventDefault();const id=a.getAttribute('href');smoother.scrollTo(id==='#home'?0:$(id),true)}));
+/* text */
+const split=new SplitText('#main-title',{type:'chars',charsClass:'ch'});gsap.set(split.chars,{yPercent:115,opacity:0});gsap.set(['#main-description','.hero-cta'],{y:30});
+document.querySelectorAll('.words-splitted').forEach(el=>{const s=new SplitText(el,{type:'words,chars',wordsClass:'w',charsClass:'ch'});gsap.from(s.chars,{yPercent:110,opacity:0,duration:.9,ease:'power3.out',stagger:{amount:+el.dataset.amount||1},scrollTrigger:{trigger:el,start:'top 88%'}})});
+/* marquees */
+const build=()=>{document.querySelectorAll('.strip').forEach(el=>{if(!el._src)el._src=el.innerHTML;if(el._t)el._t.kill();el.innerHTML=el._src.repeat(4);const w=el.scrollWidth/4,rev=el.dataset.direction==='reverse';el._t=gsap.fromTo(el,{x:rev?-w:0},{x:rev?0:-w,duration:+el.dataset.duration||30,ease:'none',repeat:-1});if(!el._h){el._h=1;el.addEventListener('mouseenter',()=>gsap.to(el._t,{timeScale:.2,duration:.5}));el.addEventListener('mouseleave',()=>gsap.to(el._t,{timeScale:1,duration:.5}))}})};
+build();ScrollTrigger.refresh();
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight);grain.uniforms.uResolution.value.set(innerWidth*dpr,innerHeight*dpr);grain.uniforms.uSize.value=gsz();fitCloud();fitTitle();build();ScrollTrigger.refresh()},200)});
+/* intro */
+const intro=gsap.timeline({paused:true});
+intro.to(loaderEl,{opacity:0,duration:.6,onComplete:()=>loaderEl.remove()},0).to(U.uIntro,{value:1,duration:2.4,ease:'power2.out'},0).to(cam,{z:12,duration:2.8,ease:'power3.out'},0).set('#content',{opacity:1},.3).to('#main-header',{opacity:1,duration:.8},.8)
+.to(split.chars,{yPercent:0,opacity:1,duration:1,ease:'power3.out',stagger:.04},1).to(['#main-description','.hero-cta'],{opacity:1,y:0,duration:.9,stagger:.15,ease:'power2.out'},1.5);
+gsap.to(prog,{v:100,duration:.4,onUpdate:say,onComplete:()=>intro.play()});
+}
+try{await init()}catch(e){console.warn('TALON visual layer disabled:',e);root.classList.remove('js-anim');const l=$('#loader');if(l)l.remove()}
+</script>
+</body></html>
